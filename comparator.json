@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RainbowMatching.exists_family",
+    "RainbowMatching.g_isGreatest",
+    "RainbowMatching.g'_isGreatest",
+    "RainbowMatching.h_isLeast",
+    "RainbowMatching.h'_isLeast",
+    "RainbowMatching.g_upper_bound",
+    "RainbowMatching.h_lower_bound",
+    "RainbowMatching.limsup_g_le",
+    "RainbowMatching.le_liminf_h",
+    "RainbowMatching.conjecture_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

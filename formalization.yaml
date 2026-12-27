@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rainbow matchings in uniform hypergraphs: a linear deficit"
+  description: >-
+    Bowtell, Freschi, Kronenberg and Yan conjectured that n matchings of size n in an r-uniform hypergraph have a
+    rainbow matching of size n - o(n), and that matchings of size n + o(n) have one of size n. Both statements are
+    false for every r >= 3, also for r-partite hypergraphs: the guaranteed size is at most 46 ceil(n/50) - 1, and
+    matchings with 50 floor(n/46) edges do not suffice for a full rainbow matching.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D15, 05C65, 05D40]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished note)"
+    type: other
+    relationship: adapts
+    note: >-
+      The statements, the construction, and the first moment computation follow the note. The step that excludes
+      triple edges is not needed and is omitted. The case r = 2 and Sections 6 and 7 of the note are not formalized.
+  - title: "A note on improved bounds for hypergraph rainbow matching problems"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2501.03216"
+    note: >-
+      C. Bowtell, A. Freschi, G. Kronenberg and J. Yan. Source of the definitions and of the conjecture
+      (Conjecture 3.1 of the arXiv version).
+
+status:
+  scope: >-
+    Refutation of the conjecture for every r >= 3 and each of the four functions, with explicit bounds. The existence
+    of the limits and the best constants are not determined. The case r = 2 is not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Informal proof simplified and completed; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Vertex types range over Type, and a matching is a finite set of finite vertex sets. A family of matchings is a
+    function from Fin n, so matchings may share edges and may be equal, as in the source. The extremal functions are
+    a supremum and an infimum of natural numbers; for r >= 3 they are proved to be attained. The probabilistic
+    argument is formalized as a count of triples of permutations.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: RainbowMatching
+  statements:
+    - source: "For every k >= 1 there are 50k perfect matchings in a 3-partite 3-uniform hypergraph with 50k vertices in each part and no rainbow matching of size 46k"
+      lean: "RainbowMatching.exists_family"
+      module: Solution
+      status: proved
+    - source: "g(r, n) is the largest guaranteed size, for r >= 3"
+      lean: "RainbowMatching.g_isGreatest"
+      module: Solution
+      status: proved
+    - source: "g'(r, n) is the largest guaranteed size, for r >= 3"
+      lean: "RainbowMatching.g'_isGreatest"
+      module: Solution
+      status: proved
+    - source: "h(r, n) is the smallest sufficient number of edges, for r >= 3"
+      lean: "RainbowMatching.h_isLeast"
+      module: Solution
+      status: proved
+    - source: "h'(r, n) is the smallest sufficient number of edges, for r >= 3"
+      lean: "RainbowMatching.h'_isLeast"
+      module: Solution
+      status: proved
+    - source: "Formula (1), first part: g'(r, n) <= g(r, n) <= 46 ceil(n/50) - 1 for r >= 3 and n >= 1"
+      lean: "RainbowMatching.g_upper_bound"
+      module: Solution
+      status: proved
+    - source: "Formula (1), second part: h'(r, n) >= h(r, n) >= 50 floor(n/46) + 1 for r >= 3 and n >= 1"
+      lean: "RainbowMatching.h_lower_bound"
+      module: Solution
+      status: proved
+    - source: "Formula (2), first part: limsup g'(r, n)/n <= limsup g(r, n)/n <= 23/25"
+      lean: "RainbowMatching.limsup_g_le"
+      module: Solution
+      status: proved
+    - source: "Formula (2), second part: liminf h'(r, n)/n >= liminf h(r, n)/n >= 25/23"
+      lean: "RainbowMatching.le_liminf_h"
+      module: Solution
+      status: proved
+    - source: "None of the four quotients converges to 1, for every r >= 3"
+      lean: "RainbowMatching.conjecture_false"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
